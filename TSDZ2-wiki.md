@@ -1,3 +1,5 @@
+__TOC__
+
 # Torque sensor hardware calibration
 The harware calibration offers better motor power and responsiveness. Any software version should run better. This was **tested on 0.20.0**.
 I used **(!)** sign for important tips or problems that might occur.
