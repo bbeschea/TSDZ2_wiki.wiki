@@ -1,8 +1,7 @@
-__TOC__
-
 # Torque sensor hardware calibration
-The harware calibration offers better motor power and responsiveness. Any software version should run better. This was **tested on 0.20.0**.
-I used **(!)** sign for important tips or problems that might occur.
+The harware calibration offers better motor power and responsiveness. This is obtained by getting a much metter torque sensor range.
+
+This is **tested on 0.20.0**, but it can work also on other versions. I use **(!)** sign for important tips or problems that might occur.
 
 In this tutorial has the following steps:
 1. Torque sensor removal
@@ -12,6 +11,7 @@ In this tutorial has the following steps:
 For this operation you will need the following tools:
 - pliers for O-ring
 - philips screwdriver
+- 5mm star screwdriver for torque sensor
 - one big hammer (1 kg) wrapped in rubber (I use a bike tube)
 
 ## 1. Torque sensor removal
@@ -40,4 +40,23 @@ The result is shown below.
 ![Sensor removal](https://github.com/bbeschea/TSDZ2_wiki/blob/master/TorqueCalibration/IMG_20200924_171306.jpg)
 
 ## 2. Adjustment and validation
+
+Connect the torque sensor to the controller and start the motor as below.
+
+![Calibration](https://github.com/bbeschea/TSDZ2_wiki/blob/master/TorqueCalibration/IMG_20200924_172711.jpg)
+
+Go to the menu that shows the torque value idle, in my case 11-2. It now shows 196 and the maximum value obtained with 80kg on one pedal is 256. So a torque range of 60 units.
+
+![Calibration](https://github.com/bbeschea/TSDZ2_wiki/blob/master/TorqueCalibration/IMG_20200924_172723.jpg)
+
+Now use the star screwdriver to loosen the to screws on the torque sensor and move it with the finger to the left until value is as small as possbile. (check screen) The value differs from sensor to sensor. Now tighten back the screws and press with the finger on the central black piece from left to right. You should get a variation of 10-20 units depending how strong you push.
+
+![Calibration](https://github.com/bbeschea/TSDZ2_wiki/blob/master/TorqueCalibration/IMG_20200924_172749.jpg)
+
+* **(!)** Do not use any tools. If done properly it should work with just your thumb.
+* **(!)** If you see no variation, you moved the central black piece to much to the left and the 2 small magnets above it are not longer detected. So you need to unscrew the central piece and move it a bit to the right. Repeat the procedure until you find the minimal idle value that feels the thumb press. 
+
+![Calibration](https://github.com/bbeschea/TSDZ2_wiki/blob/master/TorqueCalibration/IMG_20200924_182338.jpg)
+
+In the end I managed to obtain on this torque sensor 68. So the new torque sensor sensibility is 256-68=188 from 60. Not bad at all!
 ## 3. Putting everything back
