@@ -62,6 +62,28 @@ Now use the star screwdriver to loosen the to screws on the torque sensor and mo
 In the end I managed to obtain on this torque sensor 68. So the new torque sensor sensibility is 256-68=188 from 60. Not bad at all!
 
 ## 3. Putting everything back
-**(!)** Before starting you should glue the springs to the motor case. This way you do not have to worry about springs moving while you put the sensor back.
+**(!)** Before starting you should glue the springs to the motor case. This way you do not have to worry about springs moving while you put the sensor back. Also use some grease on the case so the sensor gets in easier.
 
 ![Glue](https://github.com/bbeschea/TSDZ2_wiki/blob/master/TorqueCalibration/IMG_20200924_172042.jpg)
+
+Put the torque sensor ring on the springs and connect it to the controller.
+
+![Sensor](https://github.com/bbeschea/TSDZ2_wiki/blob/master/TorqueCalibration/IMG_20200924_182903.jpg)
+
+Put the other torque sensor part on it making sure it is the disk is paralel to the case.
+
+![Gear](https://github.com/bbeschea/TSDZ2_wiki/blob/master/TorqueCalibration/IMG_20200924_182924.jpg)
+
+Now use the hammer to insert the torque sensor into the case. Hit the central flat part of the torque sensor until it is in place. Do not hit it too hard. It shoud go in from 3-4 firm strikes. Make sure the big gear is on same level with the small one and is a bit below it. 
+
+Insert the axle from right to left matching the torque sensor inner profile. At final position, you should see the marker for the small O-ring comming out of the torque sensor so you are able to put it on to the axle. You can use the hammer to get it in final position but be gentle!
+
+![final](https://github.com/bbeschea/TSDZ2_wiki/blob/master/TorqueCalibration/IMG_20200924_183947.jpg)
+
+**(!)** if the axle does not go smooth when pressing it from left to right, it means the axle edges are bend by the hammer stikes and you need to adjust it with abrasive disk. Check it carefully before making any adjustments.
+
+![final](https://github.com/bbeschea/TSDZ2_wiki/blob/master/TorqueCalibration/IMG_20200924_183956.jpg)
+
+At the end put the gasket back on the left side.
+
+Assembly is now comlete. Hope this help!
