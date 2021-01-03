@@ -1,7 +1,7 @@
 # Torque sensor hardware calibration
-The harware calibration offers better motor power and responsiveness. This is obtained by getting a much metter torque sensor range.
+The harware calibration offers better motor power and responsiveness. This is obtained by getting a much better torque sensor range.
 
-This is **tested on 0.20.0**, but it can work also on other versions. I use **(!)** sign for important tips or problems that might occur.
+This is **tested on 0.20.0**, but it can work also on other versions. I will use **(!)** sign for important tips or problems that might occur.
 
 In this tutorial has the following steps:
 1. Torque sensor removal
