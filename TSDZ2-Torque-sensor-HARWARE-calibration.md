@@ -26,6 +26,7 @@ First it is needed to remove the central axel. In order to do this you need to r
 After the operation the axle should be visible like in the picture above and you are able to pull it out.
 
 Next is the most delicate part where you take out the sensor.
+
 ![Sensor removal](https://github.com/bbeschea/TSDZ2_wiki/blob/master/TorqueCalibration/IMG_20200924_165138.jpg)
 
 * First remove the torque sensor connector from the controller (2 wires red and black). 
@@ -59,4 +60,8 @@ Now use the star screwdriver to loosen the to screws on the torque sensor and mo
 ![Calibration](https://github.com/bbeschea/TSDZ2_wiki/blob/master/TorqueCalibration/IMG_20200924_182338.jpg)
 
 In the end I managed to obtain on this torque sensor 68. So the new torque sensor sensibility is 256-68=188 from 60. Not bad at all!
+
 ## 3. Putting everything back
+**(!)** Before starting you should glue the springs to the motor case. This way you do not have to worry about springs moving while you put the sensor back.
+
+![Glue](https://github.com/bbeschea/TSDZ2_wiki/blob/master/TorqueCalibration/IMG_20200924_172042.jpg)
