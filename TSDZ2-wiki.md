@@ -87,3 +87,5 @@ Insert the axle from right to left matching the torque sensor inner profile. At 
 At the end put the gasket back on the left side.
 
 Assembly is now comlete. Hope this helps!
+
+Now enjoy a fully calibrated torque sensor! :)
