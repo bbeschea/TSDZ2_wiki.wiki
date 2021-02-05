@@ -1,4 +1,4 @@
-#KT LCD3 release page for opensource TSDZ2 motor
+# KT-LCD3 release page for opensource TSDZ2 motor
 
 This page contains releases based on the merge of Leon fork(v0.20.0) and mspider65 fork(v7). 
 
