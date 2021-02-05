@@ -15,5 +15,4 @@ every 25ms)
 1. Max Field Weakening angle calculated based on motor speed
 1. Higher Power Assist multiplier resolution (2% instead of 10%)
 
-Binary files
-[hex files](https://github.com/bbeschea/TSDZ2_wiki/blob/master/releases/ms.r7.beta1)
+[Hex files](https://github.com/bbeschea/TSDZ2_wiki/blob/master/releases/ms.r7.beta1)
