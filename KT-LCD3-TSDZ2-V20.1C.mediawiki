@@ -306,7 +306,7 @@ Tip: Search on Google how to measure the wheel circumference. Below are approxim
 |-
 | 3 || Motor voltage type || (0) 48 V motor. <br> (1) 36 V motor.
 <br><br>
-Depending on the version of TSDZ2 you have there are two different kind of motors. Set the appropriate value so that the FOC calculations are correctly executed. The voltage of the battery does not matter, this value should always be set depending on type of motor.
+Choice of 48V or 36V motor type, read motor plate data. Caution. It is not the battery voltage. High-cadence experimental modes are no longer available.
 * The TSDZ2 52 V version has a 48 V motor.
 |-
 | 4 || Motor power limit || Set value after user preference. Install the motor temperature sensor if a lot of power is frequently needed so as not to overheat the motor.
@@ -331,7 +331,7 @@ Day time mode is when the external lights are off and the screen brightness perc
 | 10 || Reset to defaults || Reset to default values. Enter the sub menu so that the number 42 starts blinking. Hold the POWER button a short amount of time and the system will reset to default values.
 <br><br>
 |-
-| 11 || Number of assist levels || Set the number of assist levels desired that can be configured and changed from main menu with arrow buttons.
+| 11 || Number of assist levels || Choice of the number of levels to use, from 1 to 9. It has the same function as the deleted items in the assist mode menus.
 |}
 <br>
 
@@ -407,19 +407,15 @@ This riding mode is based on the generated power from the rider. The power you g
 {|
 | '''Submenu number''' || '''Configuration name''' || '''Description'''
 |-
-| 0 || Power Assist Enable || (0) Disable Power Assist <br> (1) Enable Power Assist
+| 0 || Startup Boost || (0) Disable  (1) Enable. <br> The BOOST function increases assistance when starting and at low cadence in "Power assist" mode. Attention, by enabling BOOST and "Start-up assistance without pedaling" at the same time, the effect increases! This can cause greater transmission stress.
 <br><br>
 |-
-| 1 || Number of assist levels || Select the desired number of assist levels from a minimum of 1 to a maximum of 9.
-<br><br>
-|-
-| 2 || Power Assist level 1 || This is the value with which the human pedaling power is multiplied with.
+| 1 || Power Assist level 1 || This is the value with which the human pedaling power is multiplied with.
 |-
 | X || Power Assist level X || This is the value with which the human pedaling power is multiplied with.
 <br><br>
 |}
 <br>
-
 
 == 3: Torque Assist ==
 
@@ -432,13 +428,10 @@ This riding mode is only using the torque sensor to determine how much assistanc
 {|
 | '''Submenu number''' || '''Configuration name''' || '''Description'''
 |-
-| 0 || Torque Assist Enable ||  (0) Disable Torque Assist <br> (1) Enable Torque Assist
+| 0 || Torque sensor calibration ||  (0) Disable  (1) Enable <br> Enable only after having entered the actual values of “Pedal torque ADC offset” and “Pedal torque ADC max”, obtained from the calibration. Enabling without having entered the correct values can lead to unpredictable operations. Calibration procedure: display in the "Technical Data" menu, the item (11.2) - "Torque sensor ADC value", enter the ADC value of the torque sensor without any push on the pedals in "Pedal torque ADC offset" (10.9). Enter the ADC value of the torque sensor with the maximum thrust applied to the pedal (cyclist standing on the right pedal in horizontal position) in "Pedal torque ADC max" (10.10). Torque sensor calibration is required if the working range is limited, “Pedal torque ADC max” - “Pedal torque ADC offset” < 140. Caution. The ADC values of the torque sensor over time may change, check periodically. 
 <br><br>
 |-
-| 1 || Number of assist levels ||  Select the desired number of assist levels from a minimum of 1 to a maximum of 9.
-<br><br>
-|-
-| 2 || Torque Assist level 1 ||
+| 1 || Torque Assist level 1 ||
 <br><br>
 |-
 | X || Torque Assist level X ||
@@ -454,13 +447,10 @@ Here you can configure if you wish to enable the Cadence Assist riding mode. And
 {|
 | '''Submenu number''' || '''Configuration name''' || '''Description'''
 |-
-| 0 || Cadence Assist Enable ||  (0) Disable Cadence Assist <br> (1) Enable Cadence Assist
+| 0 || Assist with error ||  (0) Disable (1) Enable <br> The presence of an error disables assistance in all modes. It is however possible to force assistance even with an error if this is caused by a problem with a sensor. Torque, cadence or speed sensor. You will have to choose the assistance mode that does not involve the use of the faulty sensor. Use only in case of need, with this function enabled there are limitations in assistance. The error codes have changed, see the new codes below.
 <br><br>
 |-
-| 1 || Number of assist levels ||  Select the desired number of assist levels from a minimum of 1 to a maximum of 9.
-<br><br>
-|-
-| 2 || Cadence Assist level 1 ||
+| 1 || Cadence Assist level 1 ||
 <br><br>
 |-
 | X || Cadence Assist level X ||
@@ -478,7 +468,10 @@ Here it is possible to configure the eMTB Assist riding mode. This riding mode a
 | 0 || eMTB Assist Enable ||  (0) Disable eMTB Assist <br> (1) Enable eMTB Assist
 <br><br>
 |-
-| 1 || eMTB assist sensitivity || Higher values correspond to more responsive assistance depending on the force applied on the pedals. The sensitivity can be set as an integer value from 1 to 20 where 20 is the most sensitive level.
+| 1 || eMTB Assist level 1 || Also for eMTB assist, the same number of levels of assistance is provided as for the other modes. The values are those of the available eMTB sensitivities, from 1 to 20.
+<br><br>
+|-
+| X || eMTB Assist level X || EMTB sensitivity up to level 9. There is an additional level 10 (0 on the display), it is used in the other modes after the last level of assistance when "E" is displayed, only if "Enable eMTB assist" is enabled. Attention, if you have chosen 5 levels of assistance, the value used after the last level will not be 10, but 6.
 <br><br>
 |}
 <br>
@@ -660,7 +653,7 @@ In the Advanced Setup it is possible to setup parameters and functions for sligh
 {|
 | '''Submenu number''' || '''Configuration name''' || '''Default value''' || '''Description'''
 |-
-| 0 || Motor acceleration adjustment || 0 % || Set value after user preference. Higher values are more suited for low nominal voltage batteries and the 48 volt motor. Lower values are better suited for higher nominal voltage batteries and the 36 volt motor. Set carefully and be mindful not to set a higher value than necessary as it can put greater stress on the drive train. <br><br>
+| 0 || Motor acceleration adjustment || 0 % || Acceleration of the motor. As a first setting, use low values, then gradually increase if necessary. Consider the values in the table as maximum values. Set carefully, aware that setting a higher value than necessary can cause greater stress on the transmission. <br><br>
 
 Default value = 0 % <br>
 36 volt motor, 36 volt battery = 35 % <br>
@@ -674,7 +667,7 @@ Default value = 0 % <br>
 |-
 | 1 || Startup assist without pedal rotation || 0 || (0) Disabled <br> (X) Enabled with torque sensitivity X %
 <br><br>
-If you wish to enable startup assist without pedal rotation it is done by appropriately configuring this variable. If set to (0), startup assist without pedal rotation will be disabled. But any value above (0) will enable assist without pedal rotation. The percentage value will determine the sensitivity of torque applied. 100 % sensitivity will assist from the slightest of torque applied. It is advised to use e-brakes if startup assist without pedal rotation is enabled.
+If you wish to enable startup assist without pedal rotation it is done by appropriately configuring this variable. If set to (0), startup assist without pedal rotation will be disabled. But any value above (0) will enable assist without pedal rotation. Enabled e sensitivity of the torque to be applied for the start. In addition to the initial assistance with just the push on the pedals, without rotation for an immediate start, now this function is also activated with the bike in motion, when you resume pedaling after a break. Attention, by enabling the BOOST function at the same time, the effect increases! This can cause greater transmission stress.
 <br><br>
 When configuring it is good to incrementally increase the sensitivity until you are satisfied. Do not start with too high values. The sensitivity is different for each and every bike and should be configured after personal preference with the main riding mode you intend to use.
 <br><br>
@@ -689,9 +682,7 @@ Do not use weights over 25 kg when calibrating if you want maximum accuracy for 
 | 3 || Weight on pedals || - || Here you can see the weight on the pedals. If it is not correct try adjusting the Pedal torque conversion factor in sub menu number 2. The weight will be displayed in either metric or imperial units depending on system configuration (IMPERIAL MEASUREMENTS NOT YET IMPLEMENTED).
 <br><br>
 |-
-| 4 || Cadence sensor mode || 0 || (0) Standard Mode <br> (1) Advanced Mode (*) <br><br> (*) If you wish to enable the Advanced Mode a simple calibration is needed. See this [[How to Calibrate the Cadence Sensor | page]] for more information. <br><br>
-
-The Advanced Mode has a better operating range and a faster response time. It makes the system respond quicker and improves the experience in many ways. Highly recommended for all users. Especially if using the TSDZ2 coaster brake version. Note that the advanced mode only works after a proper calibration. See this [[How to Calibrate the Cadence Sensor | page]] for more information.
+| 4 || Coaster brake torque threshold || 25 || (0) Disabled <br> (X) Enabled and sensitivity of the torque to be applied for braking. <br><br> (*) Value from 15 to 40. Disable if you do not have a coaster brake motor. <br><br>
 <br><br>
 |-
 | 5 || External lights configuration || 0 ||
@@ -716,6 +707,21 @@ Please read more about the temperature control or throttle function in the appro
 <br><br>
 |-
 | 8 || Maximum temperature in Celsius || - || Set the maximum motor temperature. At this temperature the motor will be turned off.
+<br><br>
+|-
+| 9 || Min current ADC step || 0 || Minimum current value (ADC step) maintained during pedal movement, even without any force detected by the torque sensor. Useful for immediate resumption of assistance after a break. Value 0=disabled, 1=0.16, 2=0.32, 3=0.48 Amp.
+<br><br>
+|-
+| 10 || Pedal torque ADC offset (no weight) || - || ADC value of the torque sensor without any push on the pedals. It is obtained from the calibration procedure to be carried out on the display. When you need to increase the sensitivity at the start, for example with a arm-bike, subtract a number from 1 to 10 from the value obtained. Caution. Decreasing the offset value too much can cause an unwanted start and / or a delayed motor stop.
+<br><br>
+|-
+| 11 || Pedal torque ADC max (max weight) || - || ADC value of the torque sensor with the maximum thrust applied to the pedal (cyclist standing, on the right pedal in horizontal position). It is obtained from the calibration procedure to be carried out on the display. This parameter is used to amplify the range of use of the torque sensor when it is too limited. Check that the assistance is well distributed over all levels and in all modes, if necessary correct the value obtained in plus or minus. Lower value = higher amplification.
+<br><br>
+|-
+| 12 || Startup boost torque factor (%) || - || It is used to increase the starting assistance and at low cadence. “Startup boost” must be enabled. Available only in "Power assist" mode. It works both with standing start and with resuming pedaling in motion. The value of this parameter is the percentage increase in torque applied to the pedals with cadence = 0. This value gradually decreases as the cadence increases, depending on the next parameter. Set carefully, aware that setting too high a value can cause greater stress to the transmission. Recommended value 250, maximum 500.
+<br><br>
+|-
+| 13 || Startup boost cadence step || - || It is used to calculate the decrease in the boost torque factor as the cadence increases, until extinction. Recommended value 25. Limits from 10 to 50, higher value = shorter effect.
 <br><br>
 |}
 <br>
