@@ -1,0 +1,766 @@
+<br>
+''' CAUTION: '''
+<br>
+* The following only applies to firmware version 0.20.X! It is recommended to look through all settings before using the bike. Especially the Basic Setup.
+* Always use the same firmware version for both the motor controller and LCD unless otherwise specified!
+* Before using the mid drive with new firmware, you must correctly configure the options on the display. For instance, you should configure your battery low voltage cut off so as not to over discharge the battery. Do set all other parameters also to ensure proper operation.
+* When installing new firmware, always check that no unwanted functions have become enabled or disabled during the install process.
+<br>
+
+
+= Main Screen =
+---------------------------------------------------------------------------------------------
+== Assist Level Field ==
+The assist level field displays the active assist level. This sets the motor power as a factor of the power that rider is generating on the pedals. For instance, if current assist level is 3 and if this level is configured as a factor of 2.0, when rider is doing on the pedals a power of 100 watts, the motor power supplied will be 200 watts. The assist level is changed by pressing either UP or DOWN button.
+<br><br>
+'''NOTES:'''
+<br>
+* It is possible to configure the number of assist levels (1 to 9) in the configuration menu. 
+<br>
+
+---------------------------------------------------------------------------------------------
+== Wheel Speed Field == 
+This sub field displays information about speed. The values are displayed in either metric or imperial units and the user can switch between a couple of different speed measurements. The default one is current wheel speed. Other ones are average speed since power on and peak speed since power on.
+<br><br>
+
+- <b> Wheel speed: </b> Displays current wheel speed.
+<br><br>
+- <b> Average wheel speed: </b> Displays average wheel speed since power on.
+<br><br>
+- <b> Peak wheel speed: </b> Displays peak wheel speed since power on.
+<br><br>
+
+---------------------------------------------------------------------------------------------
+== Motor Power Field == 
+The motor power field displays instantaneous motor power in watts. 
+
+It is possible to access a quick-power-set menu by pressing and holding the ONOFF and UP buttons. When entered in the menu, press or hold UP and DOWN buttons to increase or decrease the power limit. This can be useful for various reasons, for instance controlling the battery range on long trips. Exit the menu by holding the ONOFF button. 
+
+Note that the menu cannot be accessed when Street Mode is enabled. Disable Street Mode first or change the motor power limit in the configuration menu.
+
+How it works: the motor controller will automatically limit current and therefore limit maximum motor power. As the battery discharges and the voltage decreases the motor controller will adjust the current to maintain the set power limit.
+<br><br>
+'''NOTES:'''
+<br>
+* Enter the quick-power-set menu by pressing and holding the ONOFF and UP buttons. Exit by holding the ONOFF button.
+* The motor power will not exceed the maximum battery current set by user.
+<br>
+
+---------------------------------------------------------------------------------------------
+== Odometer Field == 
+The odometer field located at the bottom of the display can show a few variables that are logically grouped in sub fields. You can change between fields by pressing the ON/OFF button. To change between different data in a sub field quickly press UP button followed by a long hold on UP button. The current field and sub field number will temporarily blink in the wheel speed field.
+
+Summary:
+
+{|
+! Group !! Option .1 !! Option .2 !! Option .3
+|-
+| 1 - Distance || Trip || Since Power On || Odometer
+|-
+| 2 - Battery Charge || Percentage || Consumed Wh || -
+|-
+| 3 - Battery State || Voltage (V) || Current (A) || -
+|-
+| 4 - Pedal Data || Power || Cadence || Weight
+|-
+| 5 - Energy || Average Wh/distance || Est range || -
+|-
+| 6 - Time || Since Power On || Total || -
+|-
+| 7 - Wheel Speed || Current || Average || Peak
+|-
+| 8 - Motor Temperature || Current || - || -
+|-
+| 9 - Cruise || Target Speed || - || -
+|}
+
+If there are any system errors the error code will be force-displayed in the odometer field. To look up what the error code means please take a look at the table under Error Codes.
+<br><br>
+'''NOTES:'''
+<br>
+* Sub fields are only displayed if the function in question is enabled and not set to hidden in the Configuration Menu, Main Screen Setup.
+<br><br>
+
+<b> - 1. Distance </b> 
+* <u> 1.0 Trip distance: </u> You can manually reset the trip distance by pressing DOWN button quickly followed by a long press on the DOWN button until value resets. It will start to blink when it is about to reset.
+* <u> 1.1 Distance since power on: </u> this value will automatically reset during power on/off.
+* <u> 1.2 Odometer: </u> can be set to a specific value in the configurations menu or reset as described above.
+<br>
+<b> - 2. Battery State of Charge </b>
+* <u> 2.0 State of charge in percentage </u>
+* <u> 2.1 Consumed watt-hours </u>
+<br>
+<b> - 3. Battery State </b>
+* <u> 3.0 Voltage: </u> voltage of battery.
+* <u> 3.1 Current: </u> instantaneous current drawn from battery.
+<br>
+<b> - 4. Pedal data </b>
+* <u> 4.0 Rider pedal power </u>: in watts.
+* <u> 4.1 Pedal cadence </u>: in revolutions per minute.
+* <u> 4.2 Pedal weight </u>: in kilograms.
+<br>
+<b> - 5. Energy data </b>
+* <u> 5.0 Average consumed power since power on </u>: displayed in watt-hours per kilometer or watt-hours per mile.
+* <u> 5.1 Estimated range since power on </u>: displayed in kilometers or miles and is based on the watt-hour consumption since power on and remaining watt-hours in the battery. This sub field will not be displayed if the Battery State of Charge function has not been enabled.
+<br>
+<b> - 6. Time Measurement </b>
+* <u> 6.0 Time Measurement: </u> time measured since display is powered on. You can reset by pressing DOWN button quickly followed by a long press on the DOWN button until value resets. It will start to blink when it is about to reset.
+* <u> 6.1 Total Time Measurement: </u> total time measured since last reset. Can be reset as described above.
+<br>
+<b> - 7. Wheel Speed </b>
+* <u> 7.0 Current wheel speed: </u> Current wheel speed.
+* <u> 7.1 Average wheel speed: </u> The average speed since power on.
+* <u> 7.2 Peak wheel speed: </u> The measured peak value of wheel speed since power on.
+<br>
+<b> - 8. Motor Temperature </b>
+* <u> 8.0 Motor temperature: </u> temperature of motor.
+<br>
+<b> - 9. Cruise Function </b>
+* <u> 9.0 See target speed for Cruise: </u>
+<br>
+
+---------------------------------------------------------------------------------------------
+== Motor Temperature Field == 
+This field can either show the motor temperature, when the function is enabled and the temperature sensor is installed, or some other data depending on user preference. It is also possible to set so that the field displays nothing.
+
+The temperature value on the display will blink if the motor current is being limited. As the function limits the current more it will blink faster corresponding to higher limitations on current. Finally, if the current is completely limited, the blink rate will be very fast.
+
+'''NOTES:'''
+<br>
+* Set your desired configuration under the Main Screen Setup in the Configuration Menu.
+* The chosen field to be displayed will be temporarily hidden and the motor temperature will be displayed if it is at temperature limits.
+<br><br>
+
+- <b> Motor temperature: </b> Motor temperature in degrees Celsius. When the power power is being limited due to over temperature, this field will blink. It is possible to configure the temperature limits in the Configurations Menu.
+<br><br>
+- <b> Battery state of charge in percent: </b> This percentage value is based on measured watt hours consumed from the battery. Set different modes and read more about this function in the configurations menu.
+<br><br>
+- <b> Battery voltage: </b> When you prefer to always have the battery voltage displayed it is possible to set this in the motor temperature field.
+<br><br>
+- <b> Battery current: </b> Monitor the instantaneous current drawn from the battery.
+<br><br>
+- <b> Pedal cadence: </b> Set to pedal cadence if you wish to see the instantaneous cadence of pedal rotation.
+<br><br>
+- <b> Average wheel speed: </b> Set to average wheel speed if you wish to see the average wheel speed since power on.
+<br><br>
+---------------------------------------------------------------------------------------------
+== Time Measurement Field == 
+The time measurement field displays elapsed time since power on or since last reset. It displays either the TM symbol, stands for Time Measurement, or TTM symbol, stands for Total Time Measurement. This corresponds to the mentioned "time since power on" and "time since last reset".
+<br><br>
+
+- <b> TM: </b> Elapsed time since power on.
+<br><br>
+- <b> TTM: </b> Elapsed time since last reset.
+<br><br>
+
+---------------------------------------------------------------------------------------------
+== Battery State of Charge field == 
+The battery state of charge bar in the top left corner of the display is based on battery voltage. There are 6 different levels. When battery is near empty the bar will start blinking and the motor power will be reduced accordingly.
+<br>
+The system considers the internal resistance of the battery pack to display appropriate battery state of charge. This filters out voltage drops when drawing higher amounts of current from the battery. Set the internal resistance of your particular battery in the configurations menu.
+<br>
+
+
+---------------------------------------------------------------------------------------------
+= Powering up the system = 
+
+Powering up the system will initiate a calibration period for the torque sensor. It is important to not rest on the pedals or to apply any force as this will offset the calibration. The riding experience will suffer with a less sensitive torque sensor. 
+
+This is only applicable for torque based riding modes.
+<br>
+
+---------------------------------------------------------------------------------------------
+= Motor Temperature Control Function = 
+
+This motor temperature protection eliminates overheating. Without this function the motor might overheat during heavy loads, resulting in permanent damage/loss of torque. See: '''[[TSDZ2 motor demagnetized due to overheating]]'''. You can only use and enable this feature if you have installed the [[How to install motor temperature sensor| motor temperature sensor]].
+
+If you have installed the [[How to install motor temperature sensor| motor temperature sensor]] and you enable the function, you will be able to see the motor temperature in the temperature field of the display. When the set minimum motor temperature threshold is reached, the motor current will start to be limited. If the temperature keeps rising this will result in even more current, and therefore overall power, limitations. If the maximum motor temperature is reached the current will be completely limited.
+
+Tip for setting up the temperature control function:
+It is usually better to set the minimum temperature a considerable amount lower and have some margin to the maximum temperature limit. It will operate much better and cope better with the thermal delay in the system. It is required to allow for some margin to have it manage the temperature as intended and this is very important!
+
+In short, the margin between the minimum and maximum limit should be as large as possible. So set the maximum limit to a value that is considered almost at the edge of safe operation. And then have the minimum temperature limit as low as possible. The thermal management will be much smoother and it will reduce complete shutdown of assistance. It will instead stabilize to a balanced temperature and the user can keep on riding the bike.
+
+If the margin is lower it is possible to reach the maximum temperature limit and the assistance will be disabled until the motor temperature lowers for a cool down period. That should never happen as there is a power level the TSDZ2 can maintain without overheating at each and every ambient temperature, altitude, humidity, etc. So if it does overheat the settings are not optimally configured as the thermal management should find and settle at the perfect power level that does not increase the temperature any more for the given riding conditions.
+<br>
+---------------------------------------------------------------------------------------------
+= Buttons =
+
+There are three buttons connected to the KT-LCD3. Used for controlling functions, navigating the menus and actually turning the system on and off.
+
+The uppermost button is referenced as the UP button in this manual. The middle button is called the POWER button whilst the last button is the DOWN button.
+<br> 
+---------------------------------------------------------------------------------------------
+= Lights =
+
+Switch between day time and night time mode by pressing the UP button.
+
+It is possible to install front and rear lights that can be powered from the motor controller and toggled from the display. Enabling the lights will also increase the brightness for the LCD backlight. The LCD backlight brightness can be configured in the Configuration Menu, Basic Setup. To further make it apparent that the lights are enabled a symbol will light up on the display. Other Light flashing modes as well as brake activated lights can be configured under the Advanced menu section.
+
+To toggle the lights and the LCD backlight, press and hold the UP button until the lights are enabled.
+<br>
+
+
+= Brakes =
+
+TSDZ2 supports most brake sensors. Lever, magnetic or even "hidden wire" types. It is usually recommended to install brake sensors as it is for safety and that automatically qualifies to recommend such an installation. 
+
+You can buy brake sensors at online shops like BMSBattery or PSWPower.
+
+NOTE: it is really important to make sure the brake sensor installation is complete and fully working before powering on the system. Otherwise it will not properly initialize and as a result the display will show the entire range of digits and symbols.
+
+When brakes are installed the brake symbol will lighten up highlighting that the brakes are engaged. This is also useful for checking that the E-Brakes are operating properly and at all times.
+
+Here is a link with more information regarding brake sensors and how to install them:
+[[How to install brake sensors]]
+<br>
+
+---------------------------------------------------------------------------------------------
+= Throttle function = 
+On 8 pin cable versions of the TSDZ2 motor a throttle controller can be added be connecting to the 5V(White), Gnd(Black) and throttle(Orange) wires. The throttle will output a voltage between 0v and 5V on the throttle pin to represent the throttle input level. Settings to enable throttle control and monitor throttle input are available under the advanced menu.
+Please note:- Throttle control shares the same control pin as the temperate sensor, so cannot be used together.
+<br>
+
+---------------------------------------------------------------------------------------------
+= Error codes = 
+If there is an error in the system it will be force-displayed in the odometer field. There will be a number associated with the error and this is the actual error code. Below are explanations and suggestions for the different error states.
+<br><br>
+
+''' 1 = ERROR_MOTOR_BLOCKED '''
+<br><br>
+Motor is blocked. Excessive current is passing through motor and controller with no motor rotation. Please unblock the wheel or motor. After ten seconds this error will disappear and you will be able to use the system as usual.
+<br><br>
+
+''' 2 = ERROR_TORQUE_SENSOR '''
+<br><br>
+There might be a hardware problem with the torque sensor or the calibration has not been executed correctly. 
+* The calibration is executed every system startup. Torque was applied on the pedals causing the calibration of the torque sensor to become inaccurate. Please power off and back on again so the system can calibrate properly, with no force on the pedals.
+* Torque sensor has suffered damage or has a high resting value. Consider hardware calibration so it is within normal operating range. See [[How to calibrate the torque sensor]] for more information regarding torque sensor hardware calibration.
+<br><br>
+
+''' 3 = ERROR_BRAKE_APPLIED_DURING_POWER_ON '''
+<br><br>
+(Not yet implemented)
+<br><br>
+
+''' 4 = ERROR_THROTTLE_APPLIED_DURING_POWER_ON '''
+<br><br>
+(Not yet implemented)
+<br><br>
+
+''' 5 = ERROR_NO_SPEED_SENSOR_DETECTED '''
+
+''' 6 = ERROR_LOW_CONTROLLER_VOLTAGE '''
+<br><br>
+Motor controller works with no less than 15 V. 
+(Not yet implemented)
+<br><br>
+
+''' 7 = ERROR_CADENCE_SENSOR_CALIBRATION'''
+<br><br>
+Please calibrate the cadence sensor if you wish to use the Advanced Mode. Else switch to Standard Mode.
+<br><br>
+
+
+---------------------------------------------------------------------------------------------
+
+= Configuration Menu =
+<br>
+
+How to Navigate the Configuration Menu:
+* To enter the configuration setup menu: long-press the UP and DOWN buttons
+* To navigate between menus: press either the UP or DOWN button
+* To enter a menu: press the POWER button
+* To navigate between submenus: press either the UP or DOWN button
+* To select a submenu to change: press the POWER button
+* To change a value: press either the UP or DOWN button (press and hold the UP or DOWN button to rapidly increase or decrease the value)
+* To exit a submenu, menu, or configuration setup: long-press the POWER button
+
+Note: If starting from an unknown state do a factory reset (see 0:9). 
+<br>
+
+
+== 0: Basic Setup ==
+
+The parameters in the Basic Setup should always be configured before using the bike.
+
+{|
+| '''Submenu number''' || '''Configuration name''' || '''Description'''
+|-
+| 0 || Unit || (Metric) <br> (Imperial) <br><br>
+
+Press the UP or DOWN button to switch between metric (km/h, kilometers, Celsius) or imperial units (mph, miles and Fahrenheit).
+<br><br>
+|-
+| 1 || Maximum wheel speed || Enter speed limit from where the motor will fade out power from. The power fade starts from -0.5 km/h to +2,0 km/h. If you enter 0 as a speed limit there will be no speed limiting.
+|-
+| 2 || Wheel circumference || Enter your wheel circumference in millimeters so that speed and distance are correctly calculated.
+<br><br>
+Tip: Search on Google how to measure the wheel circumference. Below are approximate values for a quick setup. Remember to calibrate with GPS for finer adjustments.
+<br><br>
+26 inch wheel = 2050 mm
+<br>
+27 inch wheel = 2150 mm
+<br>
+27.5 inch wheel = 2215 mm
+<br>
+28 inch wheel = 2250 mm
+<br>
+29 inch wheel = 2300 mm
+<br><br>
+|-
+| 3 || Motor voltage type || (0) 48 V motor. <br> (1) 36 V motor. <br> (2) Experimental 48 V motor, high cadence mode. <br> (3) Experimental 36 V motor, high cadence mode.
+<br><br>
+Depending on the version of TSDZ2 you have there are two different kind of motors. Set the appropriate value so that the FOC calculations are correctly executed. The voltage of the battery does not matter, this value should always be set depending on type of motor.
+
+* Note that there is a chance that the experimental mode is not good for the motor, use at your own risk. Probably only suitable for the 36 V motor. <br>
+* The TSDZ2 52 V version has a 48 V motor.
+<br><br>
+|-
+| 4 || Motor power limit || Set value after user preference. Install the motor temperature sensor if a lot of power is frequently needed so as not to overheat the motor.
+|-
+| 5 || Set odometer || Set the odometer to preferred value.
+<br><br>
+|-
+| 6 || Light mode configuration || (0) Day time mode enabled on system startup <br> (1) Night time mode enabled on system startup <br> (2) Remember light mode through power cycles <br><br>
+
+Day time mode is when the external lights are off and the screen brightness percentage is set slightly lower. During night time mode the external lights are enabled and the screen brightness increases to better see the display when dark. Switch between light modes by pressing and holding the UP button on the main screen.
+<br><br>
+|-
+| 7 || Screen brightness, day time mode || Preferred screen brightness percentage during day time mode.
+<br><br>
+|-
+| 8 || Screen brightness, night time mode || Preferred screen brightness percentage during night time mode.
+<br><br>
+|-
+| 9 || Screen auto power off || Automatic power off after amount of minutes.
+<br><br>
+|-
+| 10 || Reset to defaults || Reset to default values. Enter the sub menu so that the number 42 starts blinking. Hold the POWER button a short amount of time and the system will reset to default values.
+<br>
+|}
+<br>
+
+
+== 1: Battery Setup ==
+
+In the Battery Setup menu it is possible to configure all battery parameters.
+
+{|
+| '''Submenu number''' || '''Configuration name''' || '''Default value''' || '''Description'''
+|-
+| 0 || Maximum battery current || 16 A|| Set maximum allowable current to be pulled from the battery. The controller is software limited internally to the safe value of 18 A.
+<br><br>
+|-
+| 1 || Battery low-cut-off voltage || 39 volt || The controller will reduce power to not get below the minimum voltage limit. Calculate the limit by multiplying amount of cells in series with the safe cut-off-voltage per cell, which is usually between 2.8 - 3.0 volts. Example: 13 cells in series * 3.0 volts safe minimum = 39.0 volts for the entire battery pack.
+<br><br>
+Tip: The standard Samsung cells allow down to 2.75 V but you need some safety margin because not all cells have exactly the same capacity. But setting a too large value you loose range and power.
+<br><br>
+|-
+| 2 || Number of cells in series || 13 || Set this value so the battery state indicator works properly. This value can be any integer from 7 to 14
+<br><br>
+Example values: 7 for 24 V battery; 10 for 36 V battery; 13 for 48 V battery; 14 for 52 V battery.
+<br><br>
+|-
+| 3 || Battery internal resistance || 130 milliohms || Set this value so the battery state indicator does not display a lower state of charge when pulling a lot of power from battery and the voltage sags.
+<br><br>
+Explanation: If you set the value to 0, you will see the battery state indicator fluctuating whenever the motor draws current from the battery. This is due to the internal resistance in the battery. The fluctuation will disappear and be filtered out with a correct value.
+<br><br>
+How to calculate the battery pack resistance:<br>
+1. Limit the battery current to a known value, e.g. 10 amps<br>
+2. Read the voltage drop when motor is pulling the 10 amps<br>
+3. Calculate the resistance value
+<br><br>
+Example for 10 amps current, R = U / I, R = 1.2 volts drop / 10 amps, R = 0.120 = 120 milliohms.
+<br><br>
+|-
+| 4 || Battery voltage (SOC) || - || This is the battery voltage adjusted with the configured internal resistance of the battery.
+<br><br>
+Tip: It is possible to evaluate and test how the configured internal resistance affects the voltage reading by looking at this value when riding the bike. It should not change much regardless of power used.
+<br><br>
+|-
+| 5 || Enable and set State of Charge function || 0 || (0) Function disabled <br> (1) Function enabled (100 % to 0 %) <br> (2) Function enabled (0 % to 100 %) 
+
+If the function is enabled it is possible to have it display state of charge percentage remaining (100 % to 0 %) or percentage consumed (0 % to 100 %). Choose whatever is preferable.
+|-
+| 6 || Threshold voltage to reset watt-hour meter || 54.2 volt || The system will compare this value to the battery voltage. If it is lower, the battery is expected to be fully charged and the watt-hour meter is reset.
+<br><br>
+Tip: To find a suitable value, fully charge the battery and measure the voltage on the KT-LCD3, use a slightly lower value for the threshold voltage. 
+<br><br>
+Example: A 48 V battery charges up to 54.6 volts, so set the threshold voltage to 54.2 volts.
+<br><br>
+|-
+| 7 || Total watt-hours of battery || 0 || Set the total battery capacity in watt-hours. 
+<br><br>
+Tip: fully charge the battery and then discharge it completely and use the measured value to input here. 
+<br><br>
+Tip: roughly calculate the capacity by multiplying the nominal voltage with the nominal ampere hours. Example: a 48 volt, 14.5 Ah battery has a nominal watt-hour capacity of 696 Wh.
+<br><br>
+|-
+| 8 || Consumed watt-hours || - || This value represents consumed watt-hours since last reset. It is reset automatically when you power on the LCD and the battery voltage is above the set threshold voltage, i.e. fully charged.
+<br><br>
+|}
+<br>
+
+
+== 2: Power Assist ==
+
+Here you can configure if you wish to enable the Power Assist riding mode. And also what multipliers to use for the different assist levels.
+
+The assist level multipliers sets the motor power as a factor of the power the rider is generating at the crankshaft. For instance, if the rider is generating 100 watts of power and the multiplier is 1.0, there will be another 100 watts of assistance from the motor.
+
+This riding mode is based on the generated power from the rider. The power you generate on the crank the more assistance you will receive. This relationship is proportional to the power assist level multipliers.
+{|
+| '''Submenu number''' || '''Configuration name''' || '''Description'''
+|-
+| 0 || Power Assist Enable || (0) Disable Power Assist <br> (1) Enable Power Assist
+<br><br>
+|-
+| 1 || Number of assist levels || Select the desired number of assist levels from a minimum of 1 to a maximum of 9.
+<br><br>
+|-
+| 2 || Power Assist level 1 || This is the value with which the human pedaling power is multiplied with.
+|-
+| X || Power Assist level X || This is the value with which the human pedaling power is multiplied with.
+<br><br>
+|}
+<br>
+
+
+== 3: Torque Assist ==
+
+Here you can configure if you wish to enable the Torque Assist riding mode. And also set the multipliers for the different assist levels.
+
+The assist level multipliers sets the motor power as a factor of applied torque on the pedals. The values are relative and are somewhat dependent on the configuration and bike setup. Please configure levels comfortable for your riding style.
+
+This riding mode is only using the torque sensor to determine how much assistance to give. More torque applied on the pedals will result in more assistance. This relationship is proportional to the torque assist multiplier.
+
+{|
+| '''Submenu number''' || '''Configuration name''' || '''Description'''
+|-
+| 0 || Torque Assist Enable ||  (0) Disable Torque Assist <br> (1) Enable Torque Assist
+<br><br>
+|-
+| 1 || Number of assist levels ||  Select the desired number of assist levels from a minimum of 1 to a maximum of 9.
+<br><br>
+|-
+| 2 || Torque Assist level 1 ||
+<br><br>
+|-
+| X || Torque Assist level X ||
+<br><br>
+|}
+<br>
+
+
+== 4: Cadence Assist ==
+
+Here you can configure if you wish to enable the Cadence Assist riding mode. And also set the assistance level for each and every assist level.
+
+{|
+| '''Submenu number''' || '''Configuration name''' || '''Description'''
+|-
+| 0 || Cadence Assist Enable ||  (0) Disable Cadence Assist <br> (1) Enable Cadence Assist
+<br><br>
+|-
+| 1 || Number of assist levels ||  Select the desired number of assist levels from a minimum of 1 to a maximum of 9.
+<br><br>
+|-
+| 2 || Cadence Assist level 1 ||
+<br><br>
+|-
+| X || Cadence Assist level X ||
+<br><br>
+|}
+<br>
+
+== 5: eMTB Assist ==
+
+Here it is possible to configure the eMTB Assist riding mode. This riding mode automatically adjusts motor torque depending on the torque applied on the pedals. More pedal torque equals a greater percentage of motor torque. Meaning that you can get everything from normal assistance all the way to absolute maximum power without changing assist levels.
+
+{|
+| '''Submenu number''' || '''Configuration name''' || '''Description'''
+|-
+| 0 || eMTB Assist Enable ||  (0) Disable eMTB Assist <br> (1) Enable eMTB Assist
+<br><br>
+|-
+| 1 || eMTB assist sensitivity || Higher values correspond to more responsive assistance depending on the force applied on the pedals. The sensitivity can be set as an integer value from 1 to 20 where 20 is the most sensitive level.
+<br><br>
+|}
+<br>
+
+== 6: Walk Assist ==
+
+Enable or disable walk assist with a long hold of DOWN button at speeds below 8 km/h (approximately 5 mph). The motor will start to give assistance configured by user and maintain that as long as the DOWN button is being pressed. At the same time the walk assist symbol will light up. To set different power levels simply select appropriate assist level.
+
+Below you can enable or disable the walk assist function and also configure the motor duty cycle in each and every enabled assist level.
+
+The walk assist PWM value sets the motor duty cycle. It is an open loop controller. A PWM value of 30 will set the target duty cycle to 30. Maximum settable PWM in the walk assist function is limited to a value of 100.
+
+Please use low gears when using Walk Assist. This causes the motor to rotate faster and consequently the blue gear. This will put less of a strain on the drive train.
+
+'''NOTES:'''
+* Use as low gear as possible. Having high gears can cause a lot of strain on the blue gear.
+* There are only as many walk assist levels as there are assist levels.
+* Carefully test and set appropriate values.
+* The function can only be activated at speeds below 8 km/h or around 5 mph.
+* Number of walk assist levels correspond to number of configured assist levels.
+<br>
+{|
+| '''Submenu number''' || '''Configuration name''' || '''Description'''
+|-
+| 0 || Enable/disable walk assist function || (0) Walk Assist disabled <br> (1) Walk Assist enabled
+<br><br>
+|-
+| 1 || Walk Assist button bounce time || (0) milliseconds by default
+<br><br>
+This parameter defines how many milliseconds before Walk Assist is turned off after the DOWN button is released. Useful when the bike bounces around in rough terrain or when in any other challenging situation that can cause accidental button releases. 
+<br><br>
+Configure the time in milliseconds. It is set to 0 by default and this immediately turns off Walk Assist as soon as the DOWN button is released.
+<br><br>
+The system will immediately turn off Walk Assist if the button is not pressed long enough. This provides an extra layer of safety with minimized risk of runaway events.
+<br><br>
+|-
+| - || Walk assist level 1 ||
+<br><br>
+|-
+| - || Walk assist level 2 ||
+<br><br>
+|}
+<br>
+
+
+== 7: Cruise ==
+
+Enable or disable the cruise function with a long hold of DOWN button at speeds above 8 km/h or slightly above 5 mph. If the function is enabled it will by default save the current wheel speed and maintain it for as long as the DOWN button is pressed. It is also possible to enable a feature where you enter the desired wheel speed and the cruise function will automatically accelerate or decelerate to that speed and maintain it. Both modes of operation are activated the same way as described above.
+
+The cruise symbol will light up to let the user know that the function is active. 
+
+If it is preferred to set a target speed and let the cruise function maintain that speed there are two ways in which the user can set the speed. The first way is through the configuration menu. The second way is by enabling the cruise display in the odometer field in the Main Screen Setup. This will display an extra sub field where the target speed is displayed in the odometer field. Pressing the UP or DOWN buttons will not change the assist level in this sub field, instead, it will change the target speed.
+<br><br>
+'''NOTES:'''
+* It is recommended to install and use the E-brakes when using Cruise.
+* The cruise function only works at speeds above 9 km/h or slightly over 5 mph.
+* The motor power will not exceed set power limits.
+<br>
+{|
+| '''Submenu number''' || '''Configuration name''' || '''Description'''
+|-
+| 0 || Enable/disable cruise function || (0) Cruise disabled (default) <br> (1) Cruise enabled
+<br><br>
+|-
+| 1 || Set speed to maintain || (0) Disabled (default) <br> (1) Enabled <br><br>
+
+Set speed to maintain feature. This will enable the user to set desired speed and the cruise function will maintain that speed.
+<br><br>
+|-
+| 2 || Set target speed || Here it is possible to set the target speed for the cruise function to maintain. This is when the "set speed to maintain" feature is enabled.
+<br><br>
+|-
+| 3 || Display set target speed for cruise || (0) Disabled (default) <br> (1) Enabled <br><br>
+
+Display of user set target speed in which the cruise function will try to maintain. In this menu the UP and DOWN buttons will increment or decrement target speed. The target speed is displayed in the odometer field if enabled.
+<br><br>
+|-
+<br>
+
+
+== 8: Main Screen Setup ==
+
+In the Main Screen Setup it is possible to configure and customize the main screen.
+<br><br>
+'''NOTES:'''
+<br>
+* Some variables can only be reset in the odometer field so it is required to enable those variables to be able to reset.
+<br>
+{|
+| '''Submenu number''' || '''Configuration name''' || '''Default value''' || '''Description'''
+|-
+| 0 || Distance data || 1 ||  Display of distance data, i.e. trip distance, distance since power on and odometer, in the odometer field is enabled (1) by default. Set (0) to disable.
+<br><br>
+|-
+| 1 || Battery SOC|| 1 ||  Display of battery state of charge, i.e. watt-hours consumed or percentage of state of charge, in the odometer field is enabled (1) by default. Set (0) to disable.
+<br><br>
+|-
+| 2 || Battery state || 1 ||  Display of battery state, i.e. voltage and current, in the odometer field is enabled (1) by default. Set (0) to disable.
+<br><br>
+|-
+| 3 || Pedal data || 1|| Display of pedal data, i.e. rider pedal power, pedal cadence or pedal torque, in the odometer field is enabled (1) by default. Set (0) to disable. 
+<br><br>
+|-
+| 4 || Energy data || 1|| Display of energy data, i.e. average consumed power since power on, in the odometer field is enabled (1) by default. Set (0) to disable.
+<br><br>
+|-
+| 5 || Time measurement || 1 || Display of time measurement, i.e. TM or TTM, in the odometer field is enabled (1) by default. Set (0) to disable.
+<br><br>
+|-
+| 6 || Wheel speed || 1 || Display of wheel speed, i.e. current wheel speed, average wheel speed or peak wheel speed, in the odometer field is enabled (1) by default. Set (0) to disable.
+<br><br>
+|-
+| 7 || Motor temperature || 1 || Display of motor temperature in the odometer field is enabled (1) by default. Set (0) to disable. This will only be shown if the motor temperature sensor is installed and the function is enabled. Read more about this mod here. [[How-to-install-motor-temperature-sensor]]
+<br><br>
+|-
+| 8 || Display target speed for cruise || 0 || Display of user set target speed in which the cruise function will try to maintain. This menu will only be shown if the function is enabled. Press UP or DOWN buttons to increment or decrement target speed. The target speed is displayed in the odometer field and is enabled (1) by default. Set (0) to disable.
+<br><br>
+|-
+| 9 || Enable main screen power menu || 1 || When this feature is enabled (1) a power menu can be displayed from the main screen so the user can quickly set the motor power limit. Instead of going to the Configuration Menu. This menu can be accessed from the main screen by long pressing the ON/OFF and UP buttons. Press or hold the UP or DOWN button to increase or decrease the power limit. Exit the menu by holding the ON/OFF button. The main screen power menu can not be accessed when Street Mode is enabled. Set (0) to disable this menu altogether.
+<br><br>
+|-
+| 10 || Temperature field setup || 0 ||  In this sub menu it is possible to set the temperature field to display different data depending on user preference. Such as:
+<br>
+<br> (0) = Display nothing
+<br> (1) = Motor temperature
+<br> (2) = Battery state of charge in percent
+<br> (3) = Instantaneous voltage on battery
+<br> (4) = Instantaneous current drawn from battery
+<br> (5) = Pedal cadence
+<br> (6) = Average wheel speed since power on
+<br><br>
+NOTE: If the motor temperature is hitting the temperature limits the field will temporarily flash the motor temperature and override any other data.
+<br><br>
+|}
+<br>
+
+
+
+== 9: Street Mode ==
+
+Street Mode is a function that can be configured as a street legal riding mode. It is possible to limit speed and power in Street Mode and it can be configured so that the throttle and/or Cruise are either enabled or disabled in Street Mode.
+
+If the Street Mode function is enabled and activated the "ASSIST" symbol will be solid. Switch to Offroad mode by pressing and holding the POWER and DOWN buttons until the "ASSIST" symbol starts to blink. This indicates that Street Mode is disabled. To enable Street Mode simply press and hold the POWER and DOWN buttons once again until the "ASSIST" symbol is solid.
+
+{|
+| '''Submenu number''' || '''Configuration name''' || '''Description'''
+|-
+| 0 || Enable Street Mode || (0) Street Mode disabled <br> (1) Street Mode enabled <br> (2) Street Mode enabled on system startup
+<br><br>
+|-
+| 1 || Street Mode Speed limit || Speed limit when Street Mode is enabled. The motor will fade out power to prevent overspeeding.
+<br><br>
+|-
+| 2 || Limit power in Street Mode || (0) Disables power limit in Street Mode <br> (1) Enables power limit in Street Mode
+<br><br>
+|-
+| 3 || Street Mode Power limit || Power limit in watts when Street Mode is enabled
+<br><br>
+|-
+| 4 || Throttle Enabled || (0) Throttle disabled in Street Mode <br> (1) Throttle enabled in Street Mode
+<br><br>
+|-
+| 5 || Cruise Enabled || (0) Cruise disabled in Street Mode <br> (1) Cruise enabled in Street Mode
+<br><br>
+|}
+<br>
+
+
+
+== 10: Advanced Setup ==
+
+In the Advanced Setup it is possible to setup parameters and functions for slightly more experienced users.
+
+'''NOTES:'''
+* The throttle and the motor temperature protection can not be active simultaneously. This is because they use the same hardware ports to operate. 
+* If the motor temperature sensor is installed it is not possible to use the throttle. Do NOT enable throttle if that is the case.
+<br>
+
+{|
+| '''Submenu number''' || '''Configuration name''' || '''Default value''' || '''Description'''
+|-
+| 0 || Motor acceleration adjustment || 0 % || Set value after user preference. Higher values are more suited for low nominal voltage batteries and the 48 volt motor. Lower values are better suited for higher nominal voltage batteries and the 36 volt motor. Set carefully and be mindful not to set a higher value than necessary as it can put greater stress on the drive train. <br><br>
+
+Default value = 0 % <br>
+36 volt motor, 36 volt battery = 35 % <br>
+36 volt motor, 48 volt battery = 5 % <br>
+36 volt motor, 52 volt battery = 0 % <br>
+48 volt motor, 36 volt battery = 45 % <br>
+48 volt motor, 48 volt battery = 35 % <br>
+48 volt motor, 52 volt battery = 30 % <br><br>
+(VALUES NEED VALIDATION FROM USER FEEDBACK, work in progress)
+<br><br>
+|-
+| 1 || Startup assist without pedal rotation || 0 || (0) Disabled <br> (X) Enabled with torque sensitivity X %
+<br><br>
+If you wish to enable startup assist without pedal rotation it is done by appropriately configuring this variable. If set to (0), startup assist without pedal rotation will be disabled. But any value above (0) will enable assist without pedal rotation. The percentage value will determine the sensitivity of torque applied. 100 % sensitivity will assist from the slightest of torque applied. It is advised to use e-brakes if startup assist without pedal rotation is enabled.
+<br><br>
+When configuring it is good to incrementally increase the sensitivity until you are satisfied. Do not start with too high values. The sensitivity is different for each and every bike and should be configured after personal preference with the main riding mode you intend to use.
+<br><br>
+Recommended values range between 10-15 %.
+<br><br>
+|-
+| 2 || Pedal torque conversion factor || 67 || Set the pedal torque conversion so that the displayed weight is correct in the sub menu number 3. This is so that the human power calculation is correct and so that Power Assist operates optimally. It does not affect the resolution nor range of the torque sensor. To change the accuracy and range of the torque sensor you instead need to calibrate the hardware.
+<br><br>
+Do not use weights over 25 kg when calibrating if you want maximum accuracy for the human power calculation! The torque sensor has an operating range of around 0 -> 40 kg. So the calibration should be performed with a calibration weight somewhere in between. But if the human power accuracy is not a priority it is possible to use a slightly heavier calibration weight. The result would be a feeling of a slightly wider operating range on the torque sensor and therefore a more responsive feeling.
+<br><br>
+|-
+| 3 || Weight on pedals || - || Here you can see the weight on the pedals. If it is not correct try adjusting the Pedal torque conversion factor in sub menu number 2. The weight will be displayed in either metric or imperial units depending on system configuration (IMPERIAL MEASUREMENTS NOT YET IMPLEMENTED).
+<br><br>
+|-
+| 4 || Cadence sensor mode || 0 || (0) Standard Mode <br> (1) Advanced Mode (*) <br><br> (*) If you wish to enable the Advanced Mode a simple calibration is needed. See this [[How to Calibrate the Cadence Sensor | page]] for more information. <br><br>
+
+The Advanced Mode has a better operating range and a faster response time. It makes the system respond quicker and improves the experience in many ways. Highly recommended for all users. Especially if using the TSDZ2 coaster brake version. Note that the advanced mode only works after a proper calibration. See this [[How to Calibrate the Cadence Sensor | page]] for more information.
+<br><br>
+|-
+| 5 || External lights configuration || 0 ||
+(0) lights ON when enabled<br><br>
+(1) lights FLASHING when enabled<br><br>
+(2) lights ON when enabled and BRAKE-FLASHING when braking<br><br>
+(3) lights FLASHING when enabled and ON when braking<br><br>
+(4) lights FLASHING when enabled and BRAKE-FLASHING when braking<br><br>
+(5) lights ON when enabled, but ON when braking regardless if lights are enabled<br><br>
+(6) lights ON when enabled, but BRAKE-FLASHING when braking regardless if lights are enabled<br><br>
+(7) lights FLASHING when enabled, but ON when braking regardless if lights are enabled<br><br>
+(8) lights FLASHING when enabled, but BRAKE-FLASHING when braking regardless if lights are enabled<br><br>
+|-
+| 6 || Optional ADC channel || 0 || (0) Not in use <br> (1) Motor temperature control <br> (2) Throttle
+<br><br>
+NOTE: Do NOT enable the throttle if you have installed the [[How to install motor temperature sensor|motor temperature sensor]]. If you have the sensor installed you need to either have the motor temperature limit function enabled or everything disabled, i.e. set to either (1) or (0).
+<br><br>
+Please read more about the temperature control or throttle function in the appropriate parts in the beginning of this manual.
+<br><br>
+|-
+| 7 || Minimum temperature in Celsius || - || Set the motor temperature from where the motor temperature protection will start to limit the power.
+<br><br>
+|-
+| 8 || Maximum temperature in Celsius || - || Set the maximum motor temperature. At this temperature the motor will be turned off.
+<br><br>
+|}
+<br>
+
+
+
+== 11: Advanced Technical Data ==
+{|
+| '''Submenu number''' || '''Configuration name''' || '''Description'''
+|-
+| 0 || Optional ADC value || The optional ADC is used for either throttle or motor temperature control. Here it is possible to see the instantaneous value.
+<br><br>
+|-
+| 1 || Throttle or temperature limiting value mapped from 0 to 255 || See the instantaneous value.
+<br><br>
+|-
+| 2 || Torque sensor ADC value || See the current value.
+<br><br>
+|-
+| 3 || Pedal cadence || The instantaneous value of the pedal cadence. This value is not filtered.
+<br><br>
+|-
+| 4 || PWM duty cycle || This is the instantaneous duty cycle of the motor. It ranges from a value of 0 to 254.
+<br><br>
+|-
+| 5 || Motor speed in ERPS || This value is the instantaneous rotational speed of the motor. The ERPS value can be divided by eight (8) to get the motor shaft revolutions per second. Or it can multiplied with 7.5 to get the motor shaft revolutions per minute, RPM.
+<br><br>
+|-
+| 6 || FOC angle || See the current value. This value must be multiplied by 1.4 to get angle value in degrees.
+<br><br>
+|-
+| 7 || Cadence sensor magnet pulse percentage || This value is the percentage or duty cycle of the high state during the Advanced Mode of the cadence sensor.
+<br><br>
+|}
+<br><br>
+
+
+= Wiki Acknowledgements =
+---------------------------------------------------------------------------------------------
+
+A big thanks to all that have in one way or another helped with the wiki.
+
