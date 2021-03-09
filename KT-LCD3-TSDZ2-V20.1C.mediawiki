@@ -13,9 +13,21 @@
 == Assist Level Field ==
 The assist level field displays the active assist level. This sets the motor power as a factor of the power that rider is generating on the pedals. For instance, if current assist level is 3 and if this level is configured as a factor of 2.0, when rider is doing on the pedals a power of 100 watts, the motor power supplied will be 200 watts. The assist level is changed by pressing either UP or DOWN button.
 <br><br>
+There are 5 assistance modes available, the choice is in the main screen.<br>
+
+P - '''POWER ASSIST''' assistance proportional to the power on the pedals.<br>
+T - '''TORQUE ASSIST''' assistance proportional to the torque on the pedals.<br>
+C - '''CADENCE ASSIST''' assistance subordinated to the movement of the pedals.<br>
+E - '''EMTB ASSIST''' assistance with progressive percentage of the torque on the pedals.<br>
+H - '''HYBRID ASSIST''' combined torque + power assistance .<br>
+
+'''Setting the assist mode'''<br>
+At level 0, press short ON/OFF button to view the current mode, UP/DOWN button to change, ON/OFF button to confirm.
+<br><br>
 '''NOTES:'''
 <br>
-* It is possible to configure the number of assist levels (1 to 9) in the configuration menu. 
+* It is possible to configure the number of assist levels (1 to 9) in the configuration menu.
+* In "Power assist" mode, the assistance values of the previous version must be multiplied by 50. “Hybrid assist” is a combination of the “Torque assist” and “Power assist” modes. The result is excellent low-cadence assistance typical of Torque mode, and the extension of high-cadence Power mode. The assistance parameters are the same used in the two modes, combined with the same level.
 <br>
 
 ---------------------------------------------------------------------------------------------
@@ -410,9 +422,9 @@ This riding mode is based on the generated power from the rider. The power you g
 | 0 || Startup Boost || (0) Disable  (1) Enable. <br> The BOOST function increases assistance when starting and at low cadence in "Power assist" mode. Attention, by enabling BOOST and "Start-up assistance without pedaling" at the same time, the effect increases! This can cause greater transmission stress.
 <br><br>
 |-
-| 1 || Power Assist level 1 || This is the value with which the human pedaling power is multiplied with.
+| 1 || Power Assist level 1 || This is the value with which the human pedaling power is multiplied with. Assistance values from 1 to 254.
 |-
-| X || Power Assist level X || This is the value with which the human pedaling power is multiplied with.
+| X || Power Assist level X || This is the value with which the human pedaling power is multiplied with. Assistance values from 1 to 254.
 <br><br>
 |}
 <br>
@@ -431,10 +443,10 @@ This riding mode is only using the torque sensor to determine how much assistanc
 | 0 || Torque sensor calibration ||  (0) Disable  (1) Enable <br> Enable only after having entered the actual values of “Pedal torque ADC offset” and “Pedal torque ADC max”, obtained from the calibration. Enabling without having entered the correct values can lead to unpredictable operations. Calibration procedure: display in the "Technical Data" menu, the item (11.2) - "Torque sensor ADC value", enter the ADC value of the torque sensor without any push on the pedals in "Pedal torque ADC offset" (10.9). Enter the ADC value of the torque sensor with the maximum thrust applied to the pedal (cyclist standing on the right pedal in horizontal position) in "Pedal torque ADC max" (10.10). Torque sensor calibration is required if the working range is limited, “Pedal torque ADC max” - “Pedal torque ADC offset” < 140. Caution. The ADC values of the torque sensor over time may change, check periodically. 
 <br><br>
 |-
-| 1 || Torque Assist level 1 ||
+| 1 || Torque Assist level 1 || Assistance values from 1 to 254.
 <br><br>
 |-
-| X || Torque Assist level X ||
+| X || Torque Assist level X || Assistance values from 1 to 254.
 <br><br>
 |}
 <br>
@@ -450,10 +462,10 @@ Here you can configure if you wish to enable the Cadence Assist riding mode. And
 | 0 || Assist with error ||  (0) Disable (1) Enable <br> The presence of an error disables assistance in all modes. It is however possible to force assistance even with an error if this is caused by a problem with a sensor. Torque, cadence or speed sensor. You will have to choose the assistance mode that does not involve the use of the faulty sensor. Use only in case of need, with this function enabled there are limitations in assistance. The error codes have changed, see the new codes below.
 <br><br>
 |-
-| 1 || Cadence Assist level 1 ||
+| 1 || Cadence Assist level 1 || Assistance values from 1 to 254.
 <br><br>
 |-
-| X || Cadence Assist level X ||
+| X || Cadence Assist level X || Assistance values from 1 to 254.
 <br><br>
 |}
 <br>
@@ -639,8 +651,6 @@ If the Street Mode function is enabled and activated the "ASSIST" symbol will be
 |}
 <br>
 
-
-
 == 10: Advanced Setup ==
 
 In the Advanced Setup it is possible to setup parameters and functions for slightly more experienced users.
@@ -726,8 +736,6 @@ Please read more about the temperature control or throttle function in the appro
 |}
 <br>
 
-
-
 == 11: Advanced Technical Data ==
 {|
 | '''Submenu number''' || '''Configuration name''' || '''Description'''
@@ -753,7 +761,7 @@ Please read more about the temperature control or throttle function in the appro
 | 6 || FOC angle || See the current value. This value must be multiplied by 1.4 to get angle value in degrees.
 <br><br>
 |-
-| 7 || Cadence sensor magnet pulse percentage || This value is the percentage or duty cycle of the high state during the Advanced Mode of the cadence sensor.
+| 7 || Pedal torque delta || Display only. ADC value of the torque sensor without offset. It is possible to observe and analyze the variations resulting from the torque calibration and BOOST.
 <br><br>
 |}
 <br><br>
