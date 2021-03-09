@@ -27,7 +27,7 @@ This sub field displays information about speed. The values are displayed in eit
 <br><br>
 - <b> Average wheel speed: </b> Displays average wheel speed since power on.
 <br><br>
-- <b> Peak wheel speed: </b> Displays peak wheel speed since power on.
+- <b> Top wheel speed: </b> Displays peak wheel speed since power on.
 <br><br>
 
 ---------------------------------------------------------------------------------------------
